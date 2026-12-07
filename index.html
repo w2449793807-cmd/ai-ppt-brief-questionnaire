@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="填写 AI PPT 创作需求问卷，生成可直接复制、继续修改的文本简报。"
+    />
+    <meta name="theme-color" content="#e9f0ed" />
+    <title>AI PPT 需求问卷</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">BRIEF</span>
+        <span>AI PPT 需求问卷</span>
+      </a>
+      <div class="topbar-meta">
+        <span>约 3 分钟</span>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>数据仅留在本机</span>
+      </div>
+    </div>
+
+    <main class="page" id="top">
+      <aside class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">PPT CREATIVE BRIEF</p>
+        <h1 id="page-title">先讲清楚，<br />再做漂亮。</h1>
+        <p class="lead">
+          用 12 个问题把主题、受众、内容与审美讲明白。填写完成后，页面会生成一份可编辑、可复制的创作简报。
+        </p>
+        <a class="jump-link" href="#topic">
+          开始填写
+          <span aria-hidden="true">↘</span>
+        </a>
+
+        <div class="deck-preview" aria-hidden="true">
+          <div class="deck-slide deck-slide-back"></div>
+          <div class="deck-slide deck-slide-middle"></div>
+          <div class="deck-slide deck-slide-front">
+            <div class="deck-topline">
+              <span>你的主题</span>
+              <span>16:9</span>
+            </div>
+            <div class="deck-title">让每一页<br />都有理由</div>
+            <div class="deck-chart">
+              <span style="--h: 34%"></span>
+              <span style="--h: 54%"></span>
+              <span style="--h: 44%"></span>
+              <span style="--h: 78%"></span>
+              <span style="--h: 92%"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-row">
+            <span>填写进度</span>
+            <strong id="progressText">0 / 12</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <p id="progressHint">从一个具体主题开始。</p>
+        </div>
+      </aside>
+
+      <section class="sheet" aria-label="AI PPT 需求问卷">
+        <div class="sheet-head">
+          <p>CREATIVE REQUEST</p>
+          <h2>把想法交给我</h2>
+          <span>带“必填”的项目需要完成，其余不确定时写“由你决定”。</span>
+        </div>
+
+        <form id="briefForm" novalidate>
+          <fieldset class="question" id="q1">
+            <legend class="question-head">
+              <span class="question-number">01</span>
+              <span class="question-copy">
+                <span class="question-title">PPT 主题 <b>必填</b></span>
+                <span class="question-help">越具体越好：讲什么、面向谁、解决什么问题。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="topic">PPT 主题</label>
+              <textarea
+                id="topic"
+                name="topic"
+                rows="4"
+                required
+                placeholder="例：面向大一新生的 10 分钟分享，介绍如何正确使用生成式 AI 辅助学习"
+              ></textarea>
+              <p class="field-error" id="topicError" role="alert"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q2">
+            <legend class="question-head">
+              <span class="question-number">02</span>
+              <span class="question-copy">
+                <span class="question-title">使用目的</span>
+                <span class="question-help">这份 PPT 要在什么场合完成什么任务？</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <div class="choice-grid choice-grid--dense" data-name="purpose">
+                <label class="choice"><input type="radio" name="purpose" value="课堂汇报" /><span>课堂汇报</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="毕业答辩" /><span>毕业答辩</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="工作总结" /><span>工作总结</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="项目汇报" /><span>项目汇报</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="商业计划书" /><span>商业计划书</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="产品发布" /><span>产品发布</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="销售提案" /><span>销售提案</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="融资路演" /><span>融资路演</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="培训课件" /><span>培训课件</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="活动演讲" /><span>活动演讲</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="学术报告" /><span>学术报告</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="个人介绍" /><span>个人介绍</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="比赛展示" /><span>比赛展示</span></label>
+                <label class="choice"><input type="radio" name="purpose" value="其他" /><span>其他</span></label>
+              </div>
+              <label class="inline-field">
+                <span>选择“其他”或补充说明</span>
+                <input type="text" name="purposeOther" placeholder="例如：向客户争取下一阶段合作" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q3">
+            <legend class="question-head">
+              <span class="question-number">03</span>
+              <span class="question-copy">
+                <span class="question-title">目标观众</span>
+                <span class="question-help">观众是谁？对主题了解多少？最关心什么？</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="audience">目标观众</label>
+              <textarea
+                id="audience"
+                name="audience"
+                rows="3"
+                placeholder="例：大一新生，对 AI 略有耳闻；最关心如何避免依赖、怎样提高学习效率"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q4">
+            <legend class="question-head">
+              <span class="question-number">04</span>
+              <span class="question-copy">
+                <span class="question-title">观众人数</span>
+                <span class="question-help">影响字号、信息密度与互动方式。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="audienceSize">观众人数</label>
+              <input
+                id="audienceSize"
+                type="text"
+                name="audienceSize"
+                inputmode="numeric"
+                placeholder="例：40 人；不确定可直接写“不确定”"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q5">
+            <legend class="question-head">
+              <span class="question-number">05</span>
+              <span class="question-copy">
+                <span class="question-title">演讲时长</span>
+                <span class="question-help">例如 5 分钟、15 分钟、45 分钟。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="duration">演讲时长</label>
+              <input id="duration" type="text" name="duration" placeholder="例：10 分钟" />
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q6">
+            <legend class="question-head">
+              <span class="question-number">06</span>
+              <span class="question-copy">
+                <span class="question-title">希望页数</span>
+                <span class="question-help">不包含封面、目录、致谢等过渡性页面。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="slideCount">希望页数</label>
+              <input
+                id="slideCount"
+                type="text"
+                name="slideCount"
+                inputmode="numeric"
+                placeholder="例：8 页；没有要求可写“由你决定”"
+              />
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q7">
+            <legend class="question-head">
+              <span class="question-number">07</span>
+              <span class="question-copy">
+                <span class="question-title">可提供内容</span>
+                <span class="question-help">先勾选已有材料，实际文件请随后单独发送。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <div class="choice-grid" data-name="materials">
+                <label class="choice"><input type="checkbox" name="materials" value="Word 文档" /><span>Word 文档</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="PDF" /><span>PDF</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="Excel 数据" /><span>Excel 数据</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="网页链接" /><span>网页链接</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="聊天记录" /><span>聊天记录</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="会议纪要" /><span>会议纪要</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="零散文字" /><span>零散文字</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="手写提纲" /><span>手写提纲</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="图片或截图" /><span>图片或截图</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="旧版 PPT" /><span>旧版 PPT</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="论文、报告或参考资料" /><span>论文、报告或参考资料</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="Logo" /><span>Logo</span></label>
+                <label class="choice"><input type="checkbox" name="materials" value="数据" /><span>数据</span></label>
+                <label class="choice choice--exclusive">
+                  <input type="checkbox" name="materials" value="暂无现成材料" data-exclusive-group="materials" /><span>暂无现成材料</span>
+                </label>
+              </div>
+              <label class="inline-field">
+                <span>材料补充说明</span>
+                <input type="text" name="materialsOther" placeholder="例如：另有 3 张产品照片和一组去年同期数据" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q8">
+            <legend class="question-head">
+              <span class="question-number">08</span>
+              <span class="question-copy">
+                <span class="question-title">模板与设计参考</span>
+                <span class="question-help">有现成模板或喜欢的视觉案例，可以随后发给我。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <div class="choice-grid" data-name="references">
+                <label class="choice"><input type="checkbox" name="references" value="现有 PPT 模板" /><span>现有 PPT 模板</span></label>
+                <label class="choice"><input type="checkbox" name="references" value="网站或品牌页面" /><span>网站或品牌页面</span></label>
+                <label class="choice"><input type="checkbox" name="references" value="喜欢的设计截图" /><span>喜欢的设计截图</span></label>
+                <label class="choice"><input type="checkbox" name="references" value="参考图片" /><span>参考图片</span></label>
+                <label class="choice choice--exclusive">
+                  <input type="checkbox" name="references" value="无，由你设计" data-exclusive-group="references" /><span>无，由你设计</span>
+                </label>
+              </div>
+              <label class="inline-field">
+                <span>参考说明</span>
+                <input type="text" name="referencesOther" placeholder="例如：喜欢某品牌的极简排版和留白" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q9">
+            <legend class="question-head">
+              <span class="question-number">09</span>
+              <span class="question-copy">
+                <span class="question-title">想要的风格</span>
+                <span class="question-help">可多选；没有明确偏好就选“由你决定”。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <div class="choice-grid" data-name="styles">
+                <label class="choice"><input type="checkbox" name="styles" value="高级简约" /><span>高级简约</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="商务专业" /><span>商务专业</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="科技未来" /><span>科技未来</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="学术严谨" /><span>学术严谨</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="温暖治愈" /><span>温暖治愈</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="青春活力" /><span>青春活力</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="中国风" /><span>中国风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="杂志编辑风" /><span>杂志编辑风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="苹果发布会风" /><span>苹果发布会风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="咨询公司报告风" /><span>咨询公司报告风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="数据可视化风" /><span>数据可视化风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="极简黑白" /><span>极简黑白</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="深色电影感" /><span>深色电影感</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="清新教育风" /><span>清新教育风</span></label>
+                <label class="choice"><input type="checkbox" name="styles" value="手绘插画风" /><span>手绘插画风</span></label>
+                <label class="choice choice--exclusive">
+                  <input type="checkbox" name="styles" value="由你决定" data-exclusive-group="styles" /><span>由你决定</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q10">
+            <legend class="question-head">
+              <span class="question-number">10</span>
+              <span class="question-copy">
+                <span class="question-title">配色偏好</span>
+                <span class="question-help">包括喜欢的主色、辅助色，以及禁止使用的颜色。</span>
+              </span>
+            </legend>
+            <div class="question-body choice-body">
+              <label class="sr-only" for="colors">配色偏好</label>
+              <input id="colors" type="text" name="colors" placeholder="例：深蓝配橙色，白色背景；不要大面积渐变" />
+              <button class="quick-fill" type="button" data-fill="colors" data-value="无，由你决定">一键填“无”</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q11">
+            <legend class="question-head">
+              <span class="question-number">11</span>
+              <span class="question-copy">
+                <span class="question-title">字体要求</span>
+                <span class="question-help">单位、学校有指定字体时请填写；没有可不填。</span>
+              </span>
+            </legend>
+            <div class="question-body choice-body">
+              <label class="sr-only" for="fonts">字体要求</label>
+              <input id="fonts" type="text" name="fonts" placeholder="例：标题用思源宋体，正文用微软雅黑" />
+              <button class="quick-fill" type="button" data-fill="fonts" data-value="无，由你决定">一键填“无”</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" id="q12">
+            <legend class="question-head">
+              <span class="question-number">12</span>
+              <span class="question-copy">
+                <span class="question-title">动画要求</span>
+                <span class="question-help">现场答辩与商务汇报通常建议轻量动画。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <div class="choice-grid choice-grid--single" data-name="animation">
+                <label class="choice"><input type="radio" name="animation" value="不需要动画" /><span>不需要动画</span></label>
+                <label class="choice"><input type="radio" name="animation" value="轻量动画" /><span>轻量动画</span></label>
+                <label class="choice"><input type="radio" name="animation" value="大量动画" /><span>大量动画</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="question question--last" id="q13">
+            <legend class="question-head">
+              <span class="question-number">+</span>
+              <span class="question-copy">
+                <span class="question-title">补充要求</span>
+                <span class="question-help">截止时间、保密要求、必须出现或不能出现的内容。</span>
+              </span>
+            </legend>
+            <div class="question-body">
+              <label class="sr-only" for="notes">补充要求</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="没有可不填"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <div class="privacy-note">
+              <span aria-hidden="true">●</span>
+              内容不会上传到服务器，刷新后仍会在这台设备上自动保留。
+            </div>
+            <button class="primary-button" type="submit">
+              生成可复制文本
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="text-button" id="clearForm" type="button">清空全部内容</button>
+          </div>
+        </form>
+
+        <section class="result-panel" id="resultPanel" hidden aria-labelledby="resultTitle">
+          <div class="result-head">
+            <div>
+              <p>READY TO PASTE</p>
+              <h2 id="resultTitle">你的需求简报</h2>
+              <span>下面的文字可以直接修改，再复制给 AI 或发给设计师。</span>
+            </div>
+            <button class="primary-button primary-button--small" id="copyResult" type="button">
+              复制全文
+            </button>
+          </div>
+          <label class="sr-only" for="resultText">可编辑的问卷结果</label>
+          <textarea id="resultText" rows="28" spellcheck="true"></textarea>
+          <div class="result-actions">
+            <button class="secondary-button" id="downloadResult" type="button">下载为 TXT</button>
+            <button class="secondary-button" id="backToForm" type="button">返回修改</button>
+            <button class="text-button" id="startOver" type="button">重新填写</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
